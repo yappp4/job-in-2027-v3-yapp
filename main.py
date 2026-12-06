@@ -13,6 +13,9 @@ LINE = "By 2027, I interview AI-shortlisted candidates, and the best one is the 
 
 
 def main() -> int:
+    if not LINE.strip() or len(LINE) > 140:
+        print("entry line must be 1-140 characters", file=sys.stderr)
+        return 1
     output_dir = os.environ.get("MAKEFUN_OUTPUT_DIR")
     if not output_dir:
         print("MAKEFUN_OUTPUT_DIR is not set", file=sys.stderr)
